@@ -29,8 +29,18 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <script>
   // Link checkout ebook di Lynk.id
   var LINK_LYNK = "https://lynk.id/lumacitraid/x2p0drzlj0kj";
-  var PRODUK = {content_id: "closing-pakai-ai", content_type: "product", content_name: "Closing Pakai AI: 50 Prompt (Ebook PDF)", value: 19999, currency: "IDR"};
-  ttq.track("ViewContent", PRODUK);
+  var PRODUK = {
+    "contents": [
+      {
+        "content_id": "closing-pakai-ai",
+        "content_type": "product",
+        "content_name": "Closing Pakai AI: 50 Prompt (Ebook PDF)"
+      }
+    ],
+    "value": 19999,
+    "currency": "IDR"
+  };
+  // ViewContent, AddToCart, InitiateCheckout & Purchase dikirim oleh halaman Lynk.id (lewat GTM), supaya tidak terhitung dua kali.
 </script>
 
 <link rel="preconnect" href="https://cdn.lynkid.my.id">
@@ -416,7 +426,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     buttons[i].href = LINK_LYNK;
     buttons[i].addEventListener("click", function (e) {
       e.preventDefault();
-      try { ttq.track("ClickButton", PRODUK); ttq.track("AddToCart", PRODUK); ttq.track("InitiateCheckout", PRODUK); } catch (err) {}
+      try { ttq.track("ClickButton", PRODUK); } catch (err) {}
       setTimeout(function () { window.location.href = LINK_LYNK; }, 350);
     });
   }
