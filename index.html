@@ -416,7 +416,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     buttons[i].href = LINK_LYNK;
     buttons[i].addEventListener("click", function (e) {
       e.preventDefault();
-      try { ttq.track("ClickButton", PRODUK); ttq.track("InitiateCheckout", PRODUK); } catch (err) {}
+      try { ttq.track("ClickButton", PRODUK); ttq.track("AddToCart", PRODUK); ttq.track("InitiateCheckout", PRODUK); } catch (err) {}
       setTimeout(function () { window.location.href = LINK_LYNK; }, 350);
     });
   }
